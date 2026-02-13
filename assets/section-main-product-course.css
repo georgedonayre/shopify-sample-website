@@ -166,6 +166,115 @@
 }
 
 /* ============================================
+   INSTRUCTOR SECTION
+   Shows who's teaching to build trust
+   ============================================ */
+.course-instructor {
+  padding: 60px 20px;
+  background: white;
+}
+
+.course-instructor__container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.course-instructor__title {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 40px 0;
+  text-align: center;
+  color: #1a202c;
+}
+
+.course-instructor__list {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* Each instructor card */
+.course-instructor__card {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+  padding: 30px;
+  background: #f7fafc;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+/* Instructor image wrapper */
+.course-instructor__image-wrapper {
+  flex-shrink: 0;
+}
+
+.course-instructor__image {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%; /* Circular image */
+  object-fit: cover; /* Crop to fit nicely */
+  border: 4px solid #667eea;
+}
+
+/* Instructor content (text) */
+.course-instructor__content {
+  flex: 1;
+}
+
+.course-instructor__name {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  color: #1a202c;
+}
+
+.course-instructor__role {
+  font-size: 16px;
+  color: #667eea;
+  font-weight: 600;
+  margin: 0 0 16px 0;
+}
+
+.course-instructor__bio {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #4a5568;
+}
+
+/* Make bio text inside richtext look good */
+.course-instructor__bio p {
+  margin: 0 0 12px 0;
+}
+
+.course-instructor__bio p:last-child {
+  margin-bottom: 0;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .course-instructor__card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 24px;
+  }
+
+  .course-instructor__image {
+    width: 120px;
+    height: 120px;
+  }
+
+  .course-instructor__name {
+    font-size: 22px;
+  }
+
+  .course-instructor__bio {
+    font-size: 15px;
+  }
+}
+
+/* ============================================
    ENROLL SECTION (Sticky CTA)
    Price and enrollment button
    ============================================ */
