@@ -1,0 +1,218 @@
+{%- comment -%}
+  MAIN COURSE PRODUCT SECTION
+  This replaces the default product page for course products.
+  
+  HOW TO USE THIS FILE:
+  1. Upload to: /sections/main-product-course.liquid
+  2. Create a template: /templates/product.course.json (see separate file)
+  3. In Shopify admin, assign this template to your course products
+  4. Edit content in Theme Editor (not product description)
+  
+  HOW TO EDIT IN THEME EDITOR:
+  1. Go to: Online Store → Themes → Customize
+  2. Navigate to a course product page
+  3. Click on "Course Product" section
+  4. Edit section titles in "Section settings"
+  5. Click "+ Add block" to add:
+     - Learning Outcome (what students learn)
+     - Course Module (lesson/module names)
+  6. Reorder blocks by dragging
+  7. Delete blocks with trash icon
+  
+  PRODUCT DESCRIPTION:
+  Just write your normal course intro - no special formatting needed!
+{%- endcomment -%}
+
+{%- comment -%} Load the CSS file for this section {%- endcomment -%}
+{{ 'section-main-product-course.css' | asset_url | stylesheet_tag }}
+
+<section class="course-product">
+
+  {%- comment -%}
+    === HERO SECTION ===
+    Shows the course title and main description
+  {%- endcomment -%}
+  <div class="course-hero">
+    <div class="course-hero__container">
+      <h1 class="course-hero__title">{{ product.title }}</h1>
+      <p class="course-hero__description">{{ product.description }}</p>
+    </div>
+  </div>
+
+  {%- comment -%}
+    === OUTCOMES SECTION ===
+    "What you'll learn" section
+    Uses BLOCKS so clients can add/remove outcomes in Theme Editor
+    
+    HOW BLOCKS WORK:
+    - Each outcome is a separate "block" 
+    - Clients click "+ Add block" in Theme Editor to add more
+    - They can reorder by dragging
+    - They can delete by clicking the trash icon
+  {%- endcomment -%}
+  {%- assign outcome_blocks = section.blocks | where: 'type', 'outcome' -%}
+  {%- if outcome_blocks.size > 0 -%}
+    <div class="course-outcomes">
+      <div class="course-outcomes__container">
+        <h2 class="course-outcomes__title">{{ section.settings.outcomes_title }}</h2>
+        
+        <ul class="course-outcomes__list">
+          {%- comment -%}
+            Loop through all blocks that are type "outcome"
+            Each block has its own settings (like "text")
+          {%- endcomment -%}
+          {%- for block in outcome_blocks -%}
+            <li class="course-outcomes__item" {{ block.shopify_attributes }}>
+              <svg class="course-outcomes__icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M16.5 6L7.5 15L3.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              {{ block.settings.text }}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%}
+    === CURRICULUM SECTION ===
+    Shows the course modules/lessons
+    Also uses BLOCKS for easy client editing
+  {%- endcomment -%}
+  {%- assign curriculum_blocks = section.blocks | where: 'type', 'module' -%}
+  {%- if curriculum_blocks.size > 0 -%}
+    <div class="course-curriculum">
+      <div class="course-curriculum__container">
+        <h2 class="course-curriculum__title">{{ section.settings.curriculum_title }}</h2>
+        
+        <ul class="course-curriculum__list">
+          {%- comment -%}
+            Loop through all blocks that are type "module"
+          {%- endcomment -%}
+          {%- for block in curriculum_blocks -%}
+            <li class="course-curriculum__item" {{ block.shopify_attributes }}>
+              {{ block.settings.module_name }}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%}
+    === STICKY ENROLL SECTION ===
+    Shows price and enrollment button (sticky on scroll)
+  {%- endcomment -%}
+  <div class="course-enroll">
+    <div class="course-enroll__container">
+      
+      {%- comment -%}
+        Show the price
+        Using Shopify's built-in price rendering (renders the 'price' snippet)
+      {%- endcomment -%}
+      <div class="course-enroll__price">
+        {%- render 'price', product: product -%}
+      </div>
+
+      {%- comment -%}
+        Enrollment form
+        This is the "Add to Cart" form but we call it "Enroll"
+        
+        HOW IT WORKS:
+        1. When submitted, it POSTs to Shopify's cart
+        2. The hidden input sends the product variant ID
+        3. User gets added to cart and can checkout
+      {%- endcomment -%}
+      <form method="post" action="{{ routes.cart_add_url }}" class="course-enroll__form">
+        {%- comment -%}
+          This hidden field tells Shopify WHICH product variant to add
+          We use "selected_or_first_available_variant" to get the default variant
+        {%- endcomment -%}
+        <input 
+          type="hidden" 
+          name="id" 
+          value="{{ product.selected_or_first_available_variant.id }}"
+        >
+        
+        {%- comment -%}
+          Check if product is available
+          If sold out, show disabled button
+        {%- endcomment -%}
+        {%- if product.available -%}
+          <button type="submit" class="course-enroll__button">
+            Enroll Now
+          </button>
+        {%- else -%}
+          <button type="button" class="course-enroll__button course-enroll__button--disabled" disabled>
+            Sold Out
+          </button>
+        {%- endif -%}
+      </form>
+      
+    </div>
+  </div>
+
+</section>
+
+{%- comment -%}
+  === THEME EDITOR SCHEMA ===
+  This JSON block configures what shows in the Shopify Theme Editor
+  
+  STRUCTURE:
+  - "settings" = Options for the whole section (like titles)
+  - "blocks" = Repeatable items clients can add (outcomes, modules)
+  
+  HOW CLIENTS USE THIS:
+  1. Go to Theme Editor
+  2. Click on the course product section
+  3. See "Section settings" for titles
+  4. Click "+ Add block" to add outcomes or modules
+  5. Can reorder blocks by dragging
+{%- endcomment -%}
+{% schema %}
+{
+  "name": "Course Product",
+  "settings": [
+    {
+      "type": "text",
+      "id": "outcomes_title",
+      "label": "Outcomes Section Title",
+      "default": "What You'll Learn"
+    },
+    {
+      "type": "text",
+      "id": "curriculum_title",
+      "label": "Curriculum Section Title",
+      "default": "Course Curriculum"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "outcome",
+      "name": "Learning Outcome",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Outcome",
+          "default": "Master a new skill",
+          "info": "What will students learn? (e.g., 'Build 5 real projects')"
+        }
+      ]
+    },
+    {
+      "type": "module",
+      "name": "Course Module",
+      "settings": [
+        {
+          "type": "text",
+          "id": "module_name",
+          "label": "Module Name",
+          "default": "Module 1: Introduction",
+          "info": "The module or lesson name"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

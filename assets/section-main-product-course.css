@@ -1,0 +1,255 @@
+/* ============================================
+   COURSE PRODUCT STYLES
+   Upload to: /assets/section-main-product-course.css
+   ============================================ */
+
+/* Reset some default styles */
+.course-product {
+  width: 100%;
+}
+
+/* ============================================
+   HERO SECTION
+   The top banner with title and description
+   ============================================ */
+.course-hero {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.course-hero__container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.course-hero__title {
+  font-size: 48px;
+  font-weight: 700;
+  margin: 0 0 20px 0;
+  line-height: 1.2;
+  color: white;
+}
+
+.course-hero__description {
+  font-size: 20px;
+  line-height: 1.6;
+  opacity: 0.95;
+  margin: 0;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .course-hero {
+    padding: 60px 20px;
+  }
+
+  .course-hero__title {
+    font-size: 32px;
+  }
+
+  .course-hero__description {
+    font-size: 18px;
+  }
+}
+
+/* ============================================
+   OUTCOMES SECTION
+   "What You'll Learn" with checkmark bullets
+   ============================================ */
+.course-outcomes {
+  background: #f9fafb;
+  padding: 60px 20px;
+}
+
+.course-outcomes__container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.course-outcomes__title {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 30px 0;
+  text-align: center;
+  color: #1a202c;
+}
+
+.course-outcomes__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* Two columns */
+  gap: 20px;
+}
+
+.course-outcomes__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #4a5568;
+}
+
+.course-outcomes__icon {
+  flex-shrink: 0; /* Icon won't shrink */
+  margin-top: 2px;
+  color: #48bb78; /* Green checkmark */
+}
+
+/* Mobile: stack in single column */
+@media (max-width: 768px) {
+  .course-outcomes__list {
+    grid-template-columns: 1fr;
+  }
+
+  .course-outcomes__item {
+    font-size: 16px;
+  }
+}
+
+/* ============================================
+   CURRICULUM SECTION
+   List of course modules
+   ============================================ */
+.course-curriculum {
+  padding: 60px 20px;
+  background: white;
+}
+
+.course-curriculum__container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.course-curriculum__title {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 30px 0;
+  text-align: center;
+  color: #1a202c;
+}
+
+.course-curriculum__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.course-curriculum__item {
+  padding: 20px 24px;
+  margin-bottom: 12px;
+  background: #f7fafc;
+  border-left: 4px solid #667eea;
+  border-radius: 8px;
+  font-size: 18px;
+  color: #2d3748;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Subtle hover effect */
+.course-curriculum__item:hover {
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+  .course-curriculum__item {
+    font-size: 16px;
+    padding: 16px 20px;
+  }
+}
+
+/* ============================================
+   ENROLL SECTION (Sticky CTA)
+   Price and enrollment button
+   ============================================ */
+.course-enroll {
+  position: sticky;
+  bottom: 0;
+  background: white;
+  border-top: 2px solid #e2e8f0;
+  padding: 20px;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+}
+
+.course-enroll__container {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.course-enroll__price {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1a202c;
+}
+
+.course-enroll__form {
+  flex-shrink: 0;
+}
+
+.course-enroll__button {
+  background: #667eea;
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  padding: 16px 48px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    transform 0.2s ease;
+  font-family: inherit;
+}
+
+/* Hover effect */
+.course-enroll__button:hover {
+  background: #5a67d8;
+  transform: translateY(-2px);
+}
+
+/* Active/click effect */
+.course-enroll__button:active {
+  transform: translateY(0);
+}
+
+/* Disabled state (sold out) */
+.course-enroll__button--disabled {
+  background: #cbd5e0;
+  cursor: not-allowed;
+}
+
+.course-enroll__button--disabled:hover {
+  background: #cbd5e0;
+  transform: none;
+}
+
+/* Mobile: stack vertically */
+@media (max-width: 768px) {
+  .course-enroll__container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .course-enroll__price {
+    font-size: 28px;
+    text-align: center;
+  }
+
+  .course-enroll__button {
+    width: 100%;
+    padding: 16px 32px;
+  }
+}
