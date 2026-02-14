@@ -1,0 +1,35 @@
+{%- comment -%}
+  COURSE ICON LIST ITEM SNIPPET
+  Reusable list item with icon
+
+  Upload to: /snippets/course-icon-list-item.liquid
+
+  Parameters:
+  - text: Text content (required)
+  - icon_type: 'check', 'check-positive', or 'cross' (required)
+{%- endcomment -%}
+
+<li class="course-outcomes__item">
+  {%- if icon_type == 'check' or icon_type == 'check-positive' -%}
+    <svg
+      class="course-outcomes__icon {% if icon_type == 'check-positive' %}course-who-for__icon--check{% endif %}"
+      width="20"
+      height="20"
+      viewBox="0 0 20 20"
+      fill="none"
+    >
+      <path d="M16.5 6L7.5 15L3.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  {%- elsif icon_type == 'cross' -%}
+    <svg
+      class="course-outcomes__icon course-who-for__icon--cross"
+      width="20"
+      height="20"
+      viewBox="0 0 20 20"
+      fill="none"
+    >
+      <path d="M6 6L14 14M14 6L6 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  {%- endif -%}
+  {{ text }}
+</li>

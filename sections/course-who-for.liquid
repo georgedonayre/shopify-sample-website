@@ -1,0 +1,47 @@
+{{ 'course-who-for.css' | asset_url | stylesheet_tag }}
+
+{%- if product.metafields.custom.this_is_for != blank or product.metafields.custom.this_is_not_for != blank -%}
+  <div class="course-who-for">
+    <div class="course-who-for__container">
+      <h2 class="course-who-for__title">Who This Is For</h2>
+
+      <div class="course-who-for__content">
+        {%- comment -%} Positive qualifications {%- endcomment -%}
+        {%- if product.metafields.custom.this_is_for != blank -%}
+          <div class="course-who-for__section">
+            <h3 class="course-who-for__subtitle">This course is for:</h3>
+            <ul class="course-who-for__list course-who-for__list--positive">
+              {%- for item in product.metafields.custom.this_is_for.value -%}
+                {%- render 'course-icon-list-item', text: item, icon_type: 'check-positive' -%}
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
+        {%- comment -%} Negative qualifications {%- endcomment -%}
+        {%- if product.metafields.custom.this_is_not_for != blank -%}
+          <div class="course-who-for__section">
+            <h3 class="course-who-for__subtitle">This is NOT for:</h3>
+            <ul class="course-who-for__list course-who-for__list--negative">
+              {%- for item in product.metafields.custom.this_is_not_for.value -%}
+                {%- render 'course-icon-list-item', text: item, icon_type: 'cross' -%}
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Course Who For",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Course Who For"
+    }
+  ]
+}
+{% endschema %}

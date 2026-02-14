@@ -1,0 +1,81 @@
+.course-enroll {
+  position: sticky;
+  bottom: 0;
+  background: white;
+  border-top: 2px solid #e2e8f0;
+  padding: 20px;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+}
+
+.course-enroll__container {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.course-enroll__price {
+  font-size: 32px;
+  font-weight: 700;
+  color: #1a202c;
+}
+
+.course-enroll__form {
+  flex-shrink: 0;
+}
+
+.course-enroll__button {
+  background: #667eea;
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  padding: 16px 48px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    transform 0.2s ease;
+  font-family: inherit;
+}
+
+.course-enroll__button:hover {
+  background: #5a67d8;
+  transform: translateY(-2px);
+}
+
+.course-enroll__button:active {
+  transform: translateY(0);
+}
+
+.course-enroll__button--disabled {
+  background: #cbd5e0;
+  cursor: not-allowed;
+}
+
+.course-enroll__button--disabled:hover {
+  background: #cbd5e0;
+  transform: none;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .course-enroll__container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .course-enroll__price {
+    font-size: 28px;
+    text-align: center;
+  }
+
+  .course-enroll__button {
+    width: 100%;
+    padding: 16px 32px;
+  }
+}

@@ -1,0 +1,66 @@
+{{ 'course-base.css' | asset_url | stylesheet_tag }}
+{{ 'course-hero.css' | asset_url | stylesheet_tag }}
+
+<div class="course-hero">
+  <div class="course-hero__container">
+    {%- comment -%} LEFT SIDE - Text content {%- endcomment -%}
+    <div class="course-hero__content">
+      {%- comment -%} Headline - custom or product title {%- endcomment -%}
+      <h1 class="course-hero__headline">
+        {%- if product.metafields.custom.hero_headline != blank -%}
+          {{ product.metafields.custom.hero_headline }}
+        {%- else -%}
+          {{ product.title }}
+        {%- endif -%}
+      </h1>
+
+      {%- comment -%} Subheadline - product description {%- endcomment -%}
+      {%- if product.description != blank -%}
+        <p class="course-hero__subheadline">
+          {{ product.description }}
+        </p>
+      {%- endif -%}
+
+      {%- comment -%} CTA Button {%- endcomment -%}
+      <div class="course-hero__cta-wrapper">
+        {%- render 'course-cta-button',
+          product: product,
+          button_text: 'Enroll Now',
+          show_price: true,
+          scroll_target: '#enroll-section'
+        -%}
+
+        {%- comment -%} Trust note {%- endcomment -%}
+        {%- if product.metafields.custom.trust_note != blank -%}
+          <p class="course-hero__trust-note">
+            {{ product.metafields.custom.trust_note }}
+          </p>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- comment -%} RIGHT SIDE - Course image {%- endcomment -%}
+    {%- if product.metafields.custom.hero_image != blank -%}
+      <div class="course-hero__image-wrapper">
+        <img
+          src="{{ product.metafields.custom.hero_image | image_url: width: 600 }}"
+          alt="{{ product.title }}"
+          class="course-hero__image"
+          loading="eager"
+        >
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Course Hero",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Course Hero"
+    }
+  ]
+}
+{% endschema %}

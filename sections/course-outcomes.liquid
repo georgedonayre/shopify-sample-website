@@ -1,0 +1,27 @@
+{{ 'course-outcomes.css' | asset_url | stylesheet_tag }}
+
+{%- if product.metafields.custom.course_outcomes != blank -%}
+  <div class="course-outcomes">
+    <div class="course-outcomes__container">
+      <h2 class="course-outcomes__title">What You'll Learn</h2>
+
+      <ul class="course-outcomes__list">
+        {%- for outcome in product.metafields.custom.course_outcomes.value -%}
+          {%- render 'course-icon-list-item', text: outcome, icon_type: 'check' -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Course Outcomes",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Course Outcomes"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,58 @@
+/* Smooth scrolling for anchor links */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Base container */
+.course-product {
+  width: 100%;
+}
+
+/* Shared container styles */
+.course-hero__container,
+.course-outcomes__container,
+.course-who-for__container,
+.course-curriculum__container,
+.course-instructor__container,
+.course-enroll__container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Shared section spacing */
+.course-outcomes,
+.course-who-for,
+.course-curriculum,
+.course-instructor {
+  padding: 60px 20px;
+}
+
+/* Shared title styles */
+.course-outcomes__title,
+.course-who-for__title,
+.course-curriculum__title,
+.course-instructor__title {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 30px 0;
+  text-align: center;
+  color: #1a202c;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .course-outcomes,
+  .course-who-for,
+  .course-curriculum,
+  .course-instructor {
+    padding: 40px 20px;
+  }
+
+  .course-outcomes__title,
+  .course-who-for__title,
+  .course-curriculum__title,
+  .course-instructor__title {
+    font-size: 28px;
+  }
+}

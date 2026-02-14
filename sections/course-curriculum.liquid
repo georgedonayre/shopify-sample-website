@@ -1,0 +1,49 @@
+{{ 'course-curriculum.css' | asset_url | stylesheet_tag }}
+
+{%- if product.metafields.custom.modules != blank -%}
+  <div class="course-curriculum">
+    <div class="course-curriculum__container">
+      <h2 class="course-curriculum__title">Course Curriculum</h2>
+
+      <div class="course-curriculum__accordion">
+        {%- for module in product.metafields.custom.modules.value -%}
+          {%- render 'course-module-accordion', module: module, is_first: forloop.first -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} JavaScript for accordion {%- endcomment -%}
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const moduleToggles = document.querySelectorAll('[data-module-toggle]');
+
+      moduleToggles.forEach(function (toggle) {
+        toggle.addEventListener('click', function () {
+          const content = this.nextElementSibling;
+          const isOpen = content.hasAttribute('data-module-open');
+
+          if (isOpen) {
+            content.removeAttribute('data-module-open');
+            this.setAttribute('aria-expanded', 'false');
+          } else {
+            content.setAttribute('data-module-open', '');
+            this.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+    });
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Course Curriculum",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Course Curriculum"
+    }
+  ]
+}
+{% endschema %}

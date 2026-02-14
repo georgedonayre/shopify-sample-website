@@ -1,0 +1,54 @@
+{{ 'course-instructor.css' | asset_url | stylesheet_tag }}
+
+{%- if product.metafields.custom.instructor_name != blank -%}
+  <div class="course-instructor">
+    <div class="course-instructor__container">
+      <h2 class="course-instructor__title">Meet Your Instructor</h2>
+
+      <div class="course-instructor__list">
+        <div class="course-instructor__card">
+          {%- comment -%} Instructor photo {%- endcomment -%}
+          {%- if product.metafields.custom.instructor_photo != blank -%}
+            <div class="course-instructor__image-wrapper">
+              <img
+                src="{{ product.metafields.custom.instructor_photo | image_url: width: 300 }}"
+                alt="{{ product.metafields.custom.instructor_name }}"
+                class="course-instructor__image"
+                loading="lazy"
+              >
+            </div>
+          {%- endif -%}
+
+          <div class="course-instructor__content">
+            {%- comment -%} Name {%- endcomment -%}
+            <h3 class="course-instructor__name">{{ product.metafields.custom.instructor_name }}</h3>
+
+            {%- comment -%} Title/role {%- endcomment -%}
+            {%- if product.metafields.custom.instructor_title != blank -%}
+              <p class="course-instructor__role">{{ product.metafields.custom.instructor_title }}</p>
+            {%- endif -%}
+
+            {%- comment -%} Bio {%- endcomment -%}
+            {%- if product.metafields.custom.instructor_bio != blank -%}
+              <div class="course-instructor__bio">
+                {{ product.metafields.custom.instructor_bio | newline_to_br }}
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Course Instructor",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Course Instructor"
+    }
+  ]
+}
+{% endschema %}

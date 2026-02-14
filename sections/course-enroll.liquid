@@ -1,0 +1,37 @@
+{{ 'course-enroll.css' | asset_url | stylesheet_tag }}
+
+<div class="course-enroll" id="enroll-section">
+  <div class="course-enroll__container">
+    {%- comment -%} Price {%- endcomment -%}
+    <div class="course-enroll__price">
+      {%- render 'price', product: product -%}
+    </div>
+
+    {%- comment -%} Enrollment form {%- endcomment -%}
+    <form method="post" action="{{ routes.cart_add_url }}" class="course-enroll__form">
+      <input
+        type="hidden"
+        name="id"
+        value="{{ product.selected_or_first_available_variant.id }}"
+      >
+
+      {%- if product.available -%}
+        <button type="submit" class="course-enroll__button">Enroll Now</button>
+      {%- else -%}
+        <button type="button" class="course-enroll__button course-enroll__button--disabled" disabled>Sold Out</button>
+      {%- endif -%}
+    </form>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Course Enroll",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Course Enroll"
+    }
+  ]
+}
+{% endschema %}

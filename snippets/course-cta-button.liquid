@@ -1,0 +1,44 @@
+{%- comment -%}
+  COURSE CTA BUTTON SNIPPET
+  Reusable call-to-action button
+  
+  Upload to: /snippets/course-cta-button.liquid
+  
+  Parameters:
+  - product: Product object (required)
+  - button_text: Text for button (default: "Enroll Now")
+  - show_price: Show price in button (default: false)
+  - scroll_target: CSS selector to scroll to (optional, e.g., "#enroll-section")
+{%- endcomment -%}
+
+{%- liquid
+  assign button_text = button_text | default: 'Enroll Now'
+  assign show_price = show_price | default: false
+-%}
+
+{%- if product.available -%}
+  {%- if scroll_target -%}
+    <a href="{{ scroll_target }}" class="course-hero__cta-button">
+      {{ button_text }}
+      {%- if show_price -%}
+        {%- assign price = product.selected_or_first_available_variant.price | money -%}
+        &nbsp;— {{ price }}
+      {%- endif -%}
+    </a>
+  {%- else -%}
+    <form method="post" action="{{ routes.cart_add_url }}" style="display: inline;">
+      <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      <button type="submit" class="course-hero__cta-button">
+        {{ button_text }}
+        {%- if show_price -%}
+          {%- assign price = product.selected_or_first_available_variant.price | money -%}
+          &nbsp;— {{ price }}
+        {%- endif -%}
+      </button>
+    </form>
+  {%- endif -%}
+{%- else -%}
+  <button class="course-hero__cta-button course-hero__cta-button--disabled" disabled>
+    Currently Unavailable
+  </button>
+{%- endif -%}
