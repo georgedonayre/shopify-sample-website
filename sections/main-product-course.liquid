@@ -104,7 +104,7 @@
                   data-module-open
                 {% endif %}
               >
-                {%- if module.lessons.value > 0 -%}
+                {%- if module.lessons.value.size > 0 -%}
                   <ul class="course-curriculum__lessons">
                     {% comment %} loop through lessons in this module {% endcomment %}
                     {%- for lesson in module.lessons.value -%}
@@ -242,7 +242,7 @@
         const content = this.nextElementSibling;
         const isOpen = content.hasAttribute('data-module-open');
 
-        if (!isOpen) {
+        if (isOpen) {
           content.removeAttribute('data-module-open');
           this.setAttribute('aria-expanded', 'false');
         } else {
