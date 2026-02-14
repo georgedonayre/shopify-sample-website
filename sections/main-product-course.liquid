@@ -11,8 +11,67 @@
   {%- endcomment -%}
   <div class="course-hero">
     <div class="course-hero__container">
-      <h1 class="course-hero__title">{{ product.title }}</h1>
-      <p class="course-hero__description">{{ product.description }}</p>
+      {%- comment -%} LEFT SIDE - Text content {%- endcomment -%}
+      <div class="course-hero__content">
+        {%- comment -%}
+          Headline - Use custom metafield if provided, otherwise product title
+          Outcome-focused (e.g., "Build 5 Real Projects & Get Job-Ready in 12 Weeks")
+        {%- endcomment -%}
+        <h1 class="course-hero__headline">
+          {%- if product.metafields.custom.hero_headline != blank -%}
+            {{ product.metafields.custom.hero_headline }}
+          {%- else -%}
+            {{ product.title }}
+          {%- endif -%}
+        </h1>
+
+        {%- comment -%}
+          Subheadline - Transformation promise from product description
+        {%- endcomment -%}
+        {%- if product.description != blank -%}
+          <p class="course-hero__subheadline">
+            {{ product.description }}
+          </p>
+        {%- endif -%}
+
+        {%- comment -%}
+          CTA Button - Primary call to action above the fold
+          Scrolls to sticky enroll section at bottom
+        {%- endcomment -%}
+        <div class="course-hero__cta-wrapper">
+          {%- if product.available -%}
+            <a href="#enroll-section" class="course-hero__cta-button">
+              Enroll Now — {{ product.selected_or_first_available_variant.price | money }}
+            </a>
+          {%- else -%}
+            <button class="course-hero__cta-button course-hero__cta-button--disabled" disabled>
+              Currently Unavailable
+            </button>
+          {%- endif -%}
+
+          {%- comment -%}
+            Trust note - Small text below CTA
+            Examples: "30-day money-back guarantee" or "Join 10,000+ students"
+          {%- endcomment -%}
+          {%- if product.metafields.custom.trust_note != blank -%}
+            <p class="course-hero__trust-note">
+              {{ product.metafields.custom.trust_note }}
+            </p>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- comment -%} RIGHT SIDE - Course image/thumbnail {%- endcomment -%}
+      {%- if product.metafields.custom.hero_image != blank -%}
+        <div class="course-hero__image-wrapper">
+          <img
+            src="{{ product.metafields.custom.hero_image | image_url: width: 600 }}"
+            alt="{{ product.title }}"
+            class="course-hero__image"
+            loading="eager"
+          >
+        </div>
+      {%- endif -%}
     </div>
   </div>
 
@@ -237,7 +296,7 @@
     STICKY ENROLL SECTION:
     Shows price and enrollment button (sticky on scroll)
   {%- endcomment -%}
-  <div class="course-enroll">
+  <div class="course-enroll" id="enroll-section">
     <div class="course-enroll__container">
       {%- comment -%}
         Show the price
