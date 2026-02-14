@@ -1,45 +1,42 @@
-{%- comment -%} 
-          MAIN COURSE PRODUCT SECTION
-          This replaces the default product page for course products. 
+{%- comment -%}
+  MAIN COURSE PRODUCT SECTION
+  This replaces the default product page for course products.
 {%- endcomment -%}
 
 {{ 'section-main-product-course.css' | asset_url | stylesheet_tag }}
 
-  <section class="course-product">
-
-  {%- comment -%} 
-                    HERO SECTION: Course title and description 
-          {%- endcomment -%}
+<section class="course-product">
+  {%- comment -%}
+    HERO SECTION: Course title and description
+  {%- endcomment -%}
   <div class="course-hero">
     <div class="course-hero__container">
       <h1 class="course-hero__title">{{ product.title }}</h1>
       <p class="course-hero__description">{{ product.description }}</p>
     </div>
-</div>
+  </div>
 
-  {%- comment -%} 
-                    OUTCOMES SECTION:
-                    "What you'll learn" section
-                    Uses BLOCKS so clients can add/remove outcomes in Theme Editor 
-          {%- endcomment -%}
-  {%- assign outcome_blocks = section.blocks | where: 'type', 'outcome' -%}
-  {%- if outcome_blocks.size > 0 -%}
+  {%- comment -%}
+    OUTCOMES SECTION
+  {%- endcomment -%}
+  {%- if product.metafields.custom.course_outcomes != blank -%}
     <div class="course-outcomes">
       <div class="course-outcomes__container">
-        <h2 class="course-outcomes__title">{{ section.settings.outcomes_title }}</h2>
+        <h2 class="course-outcomes__title">What You'll Learn</h2>
+
         <ul class="course-outcomes__list">
-          {%- comment -%} 
-                                                            Loop through all blocks that are type "outcome"
-                                                            Each block has its own settings (like "text") 
-                                                  {%- endcomment -%}
-          {%- for block in outcome_blocks -%}
-            <li class="course-outcomes__item" {{ block.shopify_attributes }}>
+          {%- comment -%}
+            Loop through each outcome in the metafield list
+          {%- endcomment -%}
+          {%- for outcome in product.metafields.custom.course_outcomes.value -%}
+            <li class="course-outcomes__item">
               <svg
                 class="course-outcomes__icon"
                 width="20"
                 height="20"
                 viewBox="0 0 20 20"
-                fill="none">
+                fill="none"
+              >
                 <path
                   d="M16.5 6L7.5 15L3.5 11"
                   stroke="currentColor"
@@ -47,242 +44,219 @@
                   stroke-linecap="round"
                   stroke-linejoin="round" />
               </svg>
-              {{ block.settings.text }}
+              {{ outcome }}
             </li>
           {%- endfor -%}
         </ul>
       </div>
     </div>
-{%- endif -%}
-
-  {%- comment -%} 
-                    CURRICULUM SECTION:
-                    Shows the course modules/lessons
-                    Also uses BLOCKS for easy client editing 
-          {%- endcomment -%}
-  {%- assign curriculum_blocks = section.blocks | where: 'type', 'module' -%}
-  {%- if curriculum_blocks.size > 0 -%}
+  {%- endif -%}
+  {% comment %} CURRICULUM SECTION (ACCORDION) {% endcomment %}
+  {%- if product.metafields.custom.modules != blank -%}
     <div class="course-curriculum">
       <div class="course-curriculum__container">
-        <h2 class="course-curriculum__title">{{ section.settings.curriculum_title }}</h2>
-
-        <ul class="course-curriculum__list">
-          {%- comment -%} 
-                                                            Loop through all blocks that are type "module" 
-                                                  {%- endcomment -%}
-          {%- for block in curriculum_blocks -%}
-            <li class="course-curriculum__item" {{ block.shopify_attributes }}>
-              {{ block.settings.module_name }}
-            </li>
-          {%- endfor -%}
-        </ul>
-      </div>
-    </div>
-{%- endif -%}
-
-  {% comment %} 
-                        INSTRUCTOR SECTION
-            {% endcomment %}
-  {%- assign instructors_blocks = section.blocks | where: 'type', 'instructor' -%}
-  {%- if instructors_blocks.size > 0 -%}
-    <div class="course-instructor">
-      <div class="course-instructor__container">
-        <h2 class="course-instructor__title">{{ section.settings.instructor }}</h2>
-        {% comment %} 
-                                                  Iterate through all instructor blocks
-                                        {% endcomment %}
-        <div class="course-instructor__list">
-          {%- for block in instructors_blocks -%}
-            <div class="course-instructor__card" {{ block.shopify_attributes }}>
-              {% comment %} 
-                                                                                IMAGE
-                                                                      {% endcomment %}
-              {%- if block.settings.image != blank -%}
-                <div class="course-instructor__image-wrapper">
-                  <img
-                    src="{{ block.settings.image | image_url: width: 300 }}"
-                    alt="{{ block.settings.name }}"
-                    class="course-instructor__image"
-                    loading="lazy">
-                </div>
-              {%- endif -%}
-              <div class="course-instructor__content">
-                {% comment %} NAME {% endcomment %}
-                {%- if block.settings.name != blank -%}
-                  <h3 class="course-instructor__name">{{ block.settings.name }}</h3>
+        <h2 class="course-curriculum__title">Course Curriculum</h2>
+        <div class="course-curriculum__accordion">
+          {% comment %} loop through each modules.value (array of module metaobjects) {% endcomment %}
+          {%- for module in product.metafields.custom.modules.value -%}
+            <div class="course-curriculum__module">
+              {% comment %} clickable module header {% endcomment %}
+              <button
+                class="course-curriculum__module-header"
+                aria-expanded="{% if forloop.first %}true {% else %}false{% endif %}"
+                data-module-toggle
+              >
+                <span class="course-curriculum__module-name">
+                  {{ module.name }}
+                </span>
+                {% comment %} lesson count {% endcomment %}
+                {%- if module.lessons.value.size > 0 -%}
+                  <span class="course-curriculum__module-count">
+                    {{ module.lessons.value.size }}
+                    {% if module.lessons.value.size == 1 %}
+                      lesson
+                    {%- else -%}
+                      lessons
+                    {% endif %}
+                  </span>
                 {%- endif -%}
+                {% comment %} chevron icon {% endcomment %}
+                <svg
+                  class="course-curriculum__module-icon"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                >
+                  <path
+                    d="M6 8L10 12L14 8"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </button>
 
-                {% comment %} ROLE/TITLE {% endcomment %}
-                {%- if block.settings.title != blank -%}
-                  <p class="course-instructor__role">{{ block.settings.title }}</p>
-                {%- endif -%}
-
-                {%- if block.settings.bio != blank -%}
-                  <div class="course-instructor__bio">
-                    {{ block.settings.bio }}
-                  </div>
+              {% comment %} collapsible content area {% endcomment %}
+              <div
+                class="course-curriculum__module-content"
+                {% if forloop.first %}
+                  data-module-open
+                {% endif %}
+              >
+                {%- if module.lessons.value > 0 -%}
+                  <ul class="course-curriculum__lessons">
+                    {% comment %} loop through lessons in this module {% endcomment %}
+                    {%- for lesson in module.lessons.value -%}
+                      <li class="course-curriculum__lesson">
+                        <svg
+                          class="course-curriculum__lesson-icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                        >
+                          <circle
+                            cx="8"
+                            cy="8"
+                            r="2"
+                            fill="currentColor" />
+                        </svg>
+                        <span class="course-curriculum__lesson-name">{{ lesson.name }}</span>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {% else %}
+                  <p class="course-curriculum__empty">No lessons added to this module yet.</p>
                 {%- endif -%}
               </div>
-
             </div>
           {%- endfor -%}
         </div>
       </div>
     </div>
   {%- endif -%}
+  {% comment %} INSTRUCTOR SECTION {% endcomment %}
+  {%- if product.metafields.custom.instructor_name != blank -%}
+    <div class="course-instructor">
+      <div class="course-instructor__container">
+        <h2 class="course-instructor__title">Meet Your Instructor</h2>
+        <div class="course-instructor__list">
+          <div class="course-instructor__card">
+            {% comment %} Instructor photo {% endcomment %}
+            {%- if product.metafields.custom.instructor_photo != blank -%}
+              <div class="course-instructor__image-wrapper">
+                <img
+                  src="{{ product.metafields.custom.instructor_photo |  image_url: width: 300 }}"
+                  alt="{{ product.metafields.custom.instructor_name }}"
+                  class="course-instructor__image"
+                  loading="lazy"
+                >
+              </div>
+            {%- endif -%}
+            <div class="course-instructor__content">
+              {%- comment -%} Instructor name {%- endcomment -%}
+              <h3 class="course-instructor__name">{{ product.metafields.custom.instructor_name }}</h3>
 
-  {%- comment -%} 
-                    STICKY ENROLL SECTION:
-                    Shows price and enrollment button (sticky on scroll) 
-          {%- endcomment -%}
+              {%- comment -%} Instructor title/role {%- endcomment -%}
+              {%- if product.metafields.custom.instructor_title != blank -%}
+                <p class="course-instructor__role">{{ product.metafields.custom.instructor_title }}</p>
+              {%- endif -%}
+
+              {%- comment -%} Instructor bio {%- endcomment -%}
+              {%- if product.metafields.custom.instructor_bio != blank -%}
+                <div class="course-instructor__bio">
+                  {{ product.metafields.custom.instructor_bio | newline_to_br }}
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%}
+    STICKY ENROLL SECTION:
+    Shows price and enrollment button (sticky on scroll)
+  {%- endcomment -%}
   <div class="course-enroll">
     <div class="course-enroll__container">
-
-      {%- comment -%} 
-                                        Show the price
-                                        Using Shopify's built-in price rendering (renders the 'price' snippet) 
-                              {%- endcomment -%}
+      {%- comment -%}
+        Show the price
+        Using Shopify's built-in price rendering (renders the 'price' snippet)
+      {%- endcomment -%}
       <div class="course-enroll__price">
-        {%- render 'price'
-          , product: product -%}
+        {%- render 'price', product: product -%}
       </div>
 
-      {%- comment -%} 
-                                        Enrollment form
-                                        This is the "Add to Cart" form but we call it "Enroll"
-           
-                                        HOW IT WORKS: 
-                                        1. When submitted, it POSTs to Shopify's cart 
-                                        2. The hidden input sends the product variant ID 
-                                        3. User gets added to cart and can checkout 
-                              {%- endcomment -%}
+      {%- comment -%}
+        Enrollment form
+        This is the "Add to Cart" form but we call it "Enroll"
+
+        HOW IT WORKS:
+        1. When submitted, it POSTs to Shopify's cart
+        2. The hidden input sends the product variant ID
+        3. User gets added to cart and can checkout
+      {%- endcomment -%}
       <form
         method="post"
         action="{{ routes.cart_add_url }}"
-        class="course-enroll__form">
-          {%- comment -%} 
-                                                            This hidden field tells Shopify WHICH product variant to add
-                                                            We use "selected_or_first_available_variant" to get the default variant 
-                                                  {%- endcomment -%}
+        class="course-enroll__form"
+      >
+        {%- comment -%}
+          This hidden field tells Shopify WHICH product variant to add
+          We use "selected_or_first_available_variant" to get the default variant
+        {%- endcomment -%}
         <input
           type="hidden"
           name="id"
-          value="{{ product.selected_or_first_available_variant.id }}">
+          value="{{ product.selected_or_first_available_variant.id }}"
+        >
 
-        {%- comment -%} 
-                                                  Check if product is available
-                                                  If sold out, show disabled button 
-                                        {%- endcomment -%}
+        {%- comment -%}
+          Check if product is available
+          If sold out, show disabled button
+        {%- endcomment -%}
         {%- if product.available -%}
-          <button type="submit" class="course-enroll__button">
-            Enroll Now
-          </button>
+          <button type="submit" class="course-enroll__button">Enroll Now</button>
         {%- else -%}
           <button
             type="button"
             class="course-enroll__button course-enroll__button--disabled"
-            disabled>
+            disabled
+          >
             Sold Out
           </button>
         {%- endif -%}
       </form>
-
     </div>
   </div>
-
 </section>
 
-{%- comment -%} 
-          === THEME EDITOR SCHEMA ===
-          This JSON block configures what shows in the Shopify Theme Editor
-           
-          STRUCTURE: 
-          - "settings" = Options for the whole section (like titles) 
-          - "blocks" = Repeatable items clients can add (outcomes, modules)
-           
-          HOW CLIENTS USE THIS: 
-          1. Go to Theme Editor 
-          2. Click on the course product section 
-          3. See "Section settings" for titles 
-          4. Click "+ Add block" to add outcomes or modules 
-          5. Can reorder blocks by dragging 
-{%- endcomment -%}
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const moduleToggles = document.querySelectorAll('[data-module-toggle]');
+    moduleToggles.forEach(function (toggle) {
+      toggle.addEventListener('click', function () {
+        const content = this.nextElementSibling;
+        const isOpen = content.hasAttribute('data-module-open');
+
+        if (!isOpen) {
+          content.removeAttribute('data-module-open');
+          this.setAttribute('aria-expanded', 'false');
+        } else {
+          content.setAttribute('data-module-open', '');
+          this.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  });
+</script>
+
 {% schema %}
-  {
-    "name": "Course Product",
-    "settings": [
-      {
-        "type": "text",
-        "id": "outcomes_title",
-        "label": "Outcomes Section Title",
-        "default": "What You'll Learn"
-      }, {
-        "type": "text",
-        "id": "curriculum_title",
-        "label": "Curriculum Section Title",
-        "default": "Course Curriculum"
-      }, {
-        "type": "text",
-        "id": "instructor_title",
-        "label": "Instructor Section Title",
-        "default": "Meet Your Instructor"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "outcome",
-        "name": "Learning Outcome",
-        "settings": [
-          {
-            "type": "text",
-            "id": "text",
-            "label": "Outcome",
-            "default": "Master a new skill",
-            "info": "What will students learn? (e.g., 'Build 5 real projects')"
-          }
-        ]
-      }, {
-        "type": "module",
-        "name": "Course Module",
-        "settings": [
-          {
-            "type": "text",
-            "id": "module_name",
-            "label": "Module Name",
-            "default": "Module 1: Introduction",
-            "info": "The module or lesson name"
-          }
-        ]
-      }, {
-        "type": "instructor",
-        "name": "Instructor",
-        "settings": [
-          {
-            "type": "image_picker",
-            "id": "image",
-            "label": "Instructor Photo",
-            "info": "Upload a professional headshot (square works best)"
-          }, {
-            "type": "text",
-            "id": "name",
-            "label": "Instructor Name",
-            "default": "Jane Smith",
-            "info": "Full name of the instructor"
-          }, {
-            "type": "text",
-            "id": "title",
-            "label": "Instructor Title",
-            "default": "Senior Developer & Course Creator",
-            "info": "Job title or credentials (e.g., 'PhD in Computer Science')"
-          }, {
-            "type": "richtext",
-            "id": "bio",
-            "label": "Instructor Bio",
-            "default": "<p>With over 10 years of experience in the industry, I've helped thousands of students launch their careers.</p>",
-            "info": "Brief bio highlighting expertise and achievements"
-          }
-        ]
-      }
-    ]
-  }
+{
+  "name": "Course Product",
+  "settings": []
+}
 {% endschema %}

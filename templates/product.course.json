@@ -1,76 +1,7 @@
 {
   "sections": {
     "main": {
-      "type": "main-product-course",
-      "blocks": {
-        "outcome_1": {
-          "type": "outcome",
-          "settings": {
-            "text": "Master the fundamentals and core concepts"
-          }
-        },
-        "outcome_2": {
-          "type": "outcome",
-          "settings": {
-            "text": "Build real-world projects from scratch"
-          }
-        },
-        "outcome_3": {
-          "type": "outcome",
-          "settings": {
-            "text": "Get hands-on experience with industry tools"
-          }
-        },
-        "outcome_4": {
-          "type": "outcome",
-          "settings": {
-            "text": "Learn best practices and professional workflows"
-          }
-        },
-        "module_1": {
-          "type": "module",
-          "settings": {
-            "module_name": "Module 1: Introduction and Setup"
-          }
-        },
-        "module_2": {
-          "type": "module",
-          "settings": {
-            "module_name": "Module 2: Core Fundamentals"
-          }
-        },
-        "module_3": {
-          "type": "module",
-          "settings": {
-            "module_name": "Module 3: Advanced Techniques"
-          }
-        },
-        "module_4": {
-          "type": "module",
-          "settings": {
-            "module_name": "Module 4: Real-World Project"
-          }
-        },
-        "instructor_1": {
-          "type": "instructor",
-          "settings": {
-            "name": "Jane Smith",
-            "title": "Senior Developer & Course Creator",
-            "bio": "<p>With over 10 years of experience in the industry, I've helped thousands of students launch their careers. My courses focus on practical skills that get results.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "outcome_1",
-        "outcome_2",
-        "outcome_3",
-        "outcome_4",
-        "module_1",
-        "module_2",
-        "module_3",
-        "module_4",
-        "instructor_1"
-      ]
+      "type": "main-product-course"
     }
   },
   "order": ["main"]

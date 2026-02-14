@@ -112,8 +112,8 @@
 }
 
 /* ============================================
-   CURRICULUM SECTION
-   List of course modules
+   CURRICULUM SECTION (ACCORDION) - 🆕 NEW ACCORDION STYLES
+   Expandable modules with nested lessons
    ============================================ */
 .course-curriculum {
   padding: 60px 20px;
@@ -133,34 +133,151 @@
   color: #1a202c;
 }
 
-.course-curriculum__list {
+/* 🆕 Accordion wrapper */
+.course-curriculum__accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 🆕 Each module (accordion item) */
+.course-curriculum__module {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: white;
+}
+
+/* 🆕 Module header (clickable button) */
+.course-curriculum__module-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  background: #f7fafc;
+  border: none;
+  border-left: 4px solid #667eea;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: background 0.2s ease;
+}
+
+.course-curriculum__module-header:hover {
+  background: #edf2f7;
+}
+
+/* 🆕 When module is expanded */
+.course-curriculum__module-header[aria-expanded="true"] {
+  background: #edf2f7;
+}
+
+/* 🆕 Module name */
+.course-curriculum__module-name {
+  flex: 1;
+  font-size: 18px;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+/* 🆕 Lesson count badge */
+.course-curriculum__module-count {
+  font-size: 14px;
+  color: #718096;
+  background: white;
+  padding: 4px 12px;
+  border-radius: 12px;
+}
+
+/* 🆕 Chevron icon */
+.course-curriculum__module-icon {
+  color: #667eea;
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+/* 🆕 Rotate icon when expanded */
+.course-curriculum__module-header[aria-expanded="true"]
+  .course-curriculum__module-icon {
+  transform: rotate(180deg);
+}
+
+/* 🆕 Collapsible content area */
+.course-curriculum__module-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+/* 🆕 When module is open */
+.course-curriculum__module-content[data-module-open] {
+  max-height: 2000px; /* Large enough for any content */
+}
+
+/* 🆕 Lessons list */
+.course-curriculum__lessons {
   list-style: none;
   padding: 0;
   margin: 0;
+  background: white;
 }
 
-.course-curriculum__item {
+/* 🆕 Individual lesson */
+.course-curriculum__lesson {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px 12px 40px; /* Extra left padding for indent */
+  border-top: 1px solid #f7fafc;
+  font-size: 16px;
+  color: #4a5568;
+}
+
+.course-curriculum__lesson:first-child {
+  border-top: none;
+  padding-top: 16px;
+}
+
+.course-curriculum__lesson:last-child {
+  padding-bottom: 16px;
+}
+
+/* 🆕 Lesson icon (small dot) */
+.course-curriculum__lesson-icon {
+  flex-shrink: 0;
+  color: #a0aec0;
+}
+
+/* 🆕 Empty state message */
+.course-curriculum__empty {
   padding: 20px 24px;
-  margin-bottom: 12px;
+  margin: 0;
+  color: #a0aec0;
+  font-size: 14px;
+  font-style: italic;
+  text-align: center;
   background: #f7fafc;
-  border-left: 4px solid #667eea;
-  border-radius: 8px;
-  font-size: 18px;
-  color: #2d3748;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
 }
 
-/* Subtle hover effect */
-.course-curriculum__item:hover {
-  transform: translateX(4px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
+/* Mobile responsive */
 @media (max-width: 768px) {
-  .course-curriculum__item {
+  .course-curriculum__module-name {
     font-size: 16px;
+  }
+
+  .course-curriculum__module-count {
+    font-size: 12px;
+    padding: 3px 10px;
+  }
+
+  .course-curriculum__lesson {
+    font-size: 15px;
+    padding-left: 32px;
+  }
+
+  .course-curriculum__module-header {
     padding: 16px 20px;
   }
 }
