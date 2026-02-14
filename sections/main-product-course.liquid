@@ -51,6 +51,63 @@
       </div>
     </div>
   {%- endif -%}
+  {% comment %} WHO THIS IF FOR SECTION {% endcomment %}
+
+  {%- if product.metafields.custom.this_is_for != blank or product.metafields.custom.this_is_not_for != blank -%}
+    <div class="course-who-for">
+      <div class="course-who-for__container">
+        <h2 class="course-who-for__title">Who This Is For</h2>
+
+        <div class="course-who-for__content">
+          {%- comment -%} Positive qualifications (green checkmarks) {%- endcomment -%}
+          {%- if product.metafields.custom.this_is_for != blank -%}
+            <div class="course-who-for__section">
+              <h3 class="course-who-for__subtitle">This course is for:</h3>
+              <ul class="course-who-for__list course-who-for__list--positive">
+                {%- for item in product.metafields.custom.this_is_for.value -%}
+                  <li class="course-who-for__item">
+                    <svg
+                      class="course-who-for__icon course-who-for__icon--check"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 20 20"
+                      fill="none"
+                    >
+                      <path d="M16.5 6L7.5 15L3.5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    {{ item }}
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+
+          {%- comment -%} Negative qualifications (red crosses) {%- endcomment -%}
+          {%- if product.metafields.custom.this_is_not_for != blank -%}
+            <div class="course-who-for__section">
+              <h3 class="course-who-for__subtitle">This is NOT for:</h3>
+              <ul class="course-who-for__list course-who-for__list--negative">
+                {%- for item in product.metafields.custom.this_is_not_for.value -%}
+                  <li class="course-who-for__item">
+                    <svg
+                      class="course-who-for__icon course-who-for__icon--cross"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 20 20"
+                      fill="none"
+                    >
+                      <path d="M6 6L14 14M14 6L6 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    {{ item }}
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
   {% comment %} CURRICULUM SECTION (ACCORDION) {% endcomment %}
   {%- if product.metafields.custom.modules != blank -%}
     <div class="course-curriculum">
